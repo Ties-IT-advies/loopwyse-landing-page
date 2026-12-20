@@ -1,0 +1,15 @@
+[build]
+  publish = "."
+
+# Serve the canonical host: send the bare domain to www.
+[[redirects]]
+  from = "https://loopwyse.ai/*"
+  to = "https://www.loopwyse.ai/:splat"
+  status = 301
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
