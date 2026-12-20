@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loopwyse: closing the loop on making better decisions, faster</title>
+<meta name="description" content="Loopwyse helps leaders make better decisions, faster. Coming soon.">
+<meta name="theme-color" content="#0e2b25">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+  /* Tokens: Loopwyse design system (brand guide v1.0) */
+  :root {
+    --evergreen: #0e2b25; --pine: #1f4a40; --sage: #a8c4b6; --amber: #f2a93b; --paper: #f5f2eb;
+    --line-dark: #2b5a4e;
+    --sans: "Instrument Sans", Arial, sans-serif;
+    --serif: "Instrument Serif", Georgia, serif;
+    --space-4: 16px; --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px; --space-24: 96px;
+    --radius-pill: 999px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh; min-height: 100svh;
+    background: var(--evergreen); color: var(--paper);
+    font-family: var(--sans); -webkit-font-smoothing: antialiased;
+    display: flex; flex-direction: column; overflow-x: hidden;
+  }
+  .page {
+    position: relative; flex: 1; display: grid;
+    grid-template-rows: auto 1fr auto auto;
+    padding: var(--space-12) clamp(var(--space-6), 7vw, 128px);
+  }
+  .logo { display: block; width: clamp(160px, 16vw, 240px); height: auto; }
+  .logo .wm { fill: var(--paper); }
+  .logo .lp { fill: none; stroke: var(--paper); stroke-width: 7; }
+  .dot { fill: var(--amber); }
+
+  .hero { align-self: center; position: relative; z-index: 1; max-width: 1180px; padding: var(--space-16) 0; }
+  .eyebrow {
+    margin: 0 0 var(--space-8); font-size: 13px; font-weight: 600; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--sage);
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--amber); }
+  h1 {
+    margin: 0; font-weight: 600;
+    font-size: clamp(44px, 7.4vw, 120px); line-height: .98; letter-spacing: -.035em;
+    text-wrap: balance;
+  }
+  .acc { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; color: var(--amber); }
+  .lede { margin: var(--space-8) 0 0; max-width: 34ch; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.5; color: var(--sage); }
+
+  /* The chain of loops: four marks fading in, ending in the amber dot */
+  .trail {
+    display: block; justify-self: end; align-self: end;
+    width: min(64vw, 980px); height: auto; margin: 0 calc(-1 * clamp(var(--space-6), 7vw, 128px) * .4) var(--space-8) 0;
+    pointer-events: none;
+  }
+  .trail path { fill: none; stroke: var(--sage); stroke-width: 7; }
+  .trail .l1 { opacity: .18; } .trail .l2 { opacity: .4; } .trail .l3 { opacity: .7; } .trail .l4 { opacity: 1; }
+
+  footer {
+    position: relative; z-index: 1;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4);
+    padding-top: var(--space-6); border-top: 2px solid var(--line-dark);
+    font-size: 14px; color: var(--sage);
+  }
+  footer p { margin: 0; }
+
+  /* Motion: the loops arrive one by one, the copy rises in */
+  @keyframes lw-loop { from { opacity: 0; transform: translateX(-12px); } }
+  @keyframes lw-dot { from { opacity: 0; transform: scale(.4); } }
+  @keyframes lw-rise { from { opacity: 0; transform: translateY(24px); } }
+  .trail path, .trail circle { transform-box: fill-box; transform-origin: center; }
+  .trail .l1 { animation: lw-loop 700ms ease-out 100ms both; }
+  .trail .l2 { animation: lw-loop 700ms ease-out 250ms both; }
+  .trail .l3 { animation: lw-loop 700ms ease-out 400ms both; }
+  .trail .l4 { animation: lw-loop 700ms ease-out 550ms both; }
+  .trail circle { animation: lw-dot 500ms cubic-bezier(.3,1.6,.5,1) 900ms both; }
+  .hero > * { animation: lw-rise 600ms ease-out both; }
+  .hero > :nth-child(2) { animation-delay: 120ms; }
+  .hero > :nth-child(3) { animation-delay: 240ms; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; }
+  }
+
+  /* Narrow screens: the chain sits under the copy, bleeding off the right */
+  @media (max-width: 760px) {
+    .page { padding: var(--space-8) var(--space-6); }
+    .hero { padding: var(--space-12) 0 0; }
+    .trail { width: 108%; margin: var(--space-8) -4% var(--space-8) 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <svg class="logo" role="img" aria-label="Loopwyse" viewBox="0 8 452 104" xmlns="http://www.w3.org/2000/svg">
+      <path class="wm" d="M6.2 86L6.2 14L19.2 14L19.2 86L6.2 86ZM12.4 86L12.4 75.7L54.6 75.7L54.6 86L12.4 86ZM196.7 87C191.83 87 187.88 85.85 184.85 83.55C181.82 81.25 179.930 78.07 179.2 74L180.2 73.9L180.2 106.5L167.6 106.5L167.6 35L179.9 35L179.9 46.5L178.9 46.3C179.83 42.5 181.970 39.5 185.3 37.3C188.63 35.1 192.7 34 197.5 34C202.03 34 205.98 35.08 209.35 37.25C212.72 39.42 215.33 42.47 217.2 46.4C219.07 50.33 220 54.97 220 60.3C220 65.7 219.03 70.4 217.1 74.4C215.17 78.4 212.47 81.5 209 83.7C205.53 85.9 201.43 87 196.7 87ZM193.5 76.6C197.57 76.6 200.8 75.18 203.2 72.35C205.6 69.52 206.8 65.53 206.8 60.4C206.8 55.27 205.58 51.3 203.15 48.5C200.72 45.7 197.47 44.3 193.4 44.3C189.4 44.3 186.17 45.72 183.7 48.55C181.23 51.38 180 55.37 180 60.5C180 65.63 181.23 69.6 183.7 72.4C186.17 75.2 189.43 76.6 193.5 76.6ZM236.7 86L221.1 35L234.3 35L243.5 73.3L242.6 73.3L253.9 35L265.4 35L276.9 73.3L275.9 73.3L285 35L297.9 35L282.3 86L270.5 86L259 48.1L260 48.1L248.5 86L236.7 86ZM305.9 106.5L319.1 76.9L321.4 73.1L335.8 35L349.2 35L318.7 106.5L305.9 106.5ZM317.2 85.5L296.5 35L310.2 35L327.5 80.8L317.2 85.5ZM372.3 87C365.23 87 359.6 85.52 355.4 82.55C351.2 79.58 348.9 75.47 348.5 70.2L360 70.2C360.33 72.8 361.57 74.77 363.7 76.1C365.83 77.43 368.7 78.1 372.3 78.1C375.57 78.1 378.02 77.58 379.65 76.55C381.28 75.52 382.1 74.03 382.1 72.1C382.1 70.7 381.63 69.55 380.7 68.65C379.77 67.75 378 67 375.4 66.4L367.2 64.5C361.6 63.3 357.45 61.42 354.75 58.85C352.050 56.28 350.7 53.07 350.7 49.2C350.7 44.47 352.52 40.75 356.15 38.05C359.78 35.35 364.8 34 371.2 34C377.53 34 382.62 35.35 386.45 38.05C390.28 40.75 392.4 44.47 392.8 49.2L381.3 49.2C380.97 47.13 379.92 45.57 378.15 44.5C376.38 43.43 373.97 42.9 370.9 42.9C368.03 42.9 365.87 43.35 364.4 44.25C362.93 45.15 362.2 46.47 362.2 48.2C362.2 49.53 362.77 50.65 363.9 51.55C365.03 52.45 366.93 53.23 369.6 53.9L378.4 55.9C383.4 57.03 387.18 59 389.75 61.8C392.32 64.6 393.6 67.9 393.6 71.7C393.6 76.57 391.73 80.33 388 83C384.27 85.67 379.03 87 372.3 87ZM421.6 87C416.2 87 411.48 85.87 407.45 83.6C403.42 81.33 400.28 78.2 398.05 74.2C395.82 70.2 394.7 65.6 394.7 60.4C394.7 55.2 395.82 50.62 398.05 46.65C400.28 42.68 403.4 39.58 407.4 37.35C411.4 35.12 416.07 34 421.4 34C426.47 34 430.87 35.05 434.6 37.15C438.33 39.25 441.23 42.2 443.3 46C445.37 49.8 446.4 54.23 446.4 59.3C446.4 60.23 446.37 61.1 446.3 61.9C446.23 62.7 446.13 63.5 446 64.3L402.5 64.3L402.5 55.5L436.3 55.5L433.7 57.9C433.7 53.1 432.6 49.5 430.4 47.1C428.2 44.7 425.13 43.5 421.2 43.5C416.93 43.5 413.55 44.97 411.05 47.9C408.55 50.83 407.3 55.07 407.3 60.6C407.3 66.07 408.550 70.25 411.05 73.15C413.55 76.05 417.1 77.5 421.7 77.5C424.37 77.5 426.7 77 428.7 76C430.7 75 432.17 73.47 433.1 71.4L445 71.4C443.33 76.2 440.52 80 436.55 82.8C432.58 85.6 427.6 87 421.6 87Z"/>
+      <g transform="matrix(1.7188 0 0 1.7188 51.4 4.5)"><path class="lp" d="M32 32C36 24 42 20 46 20C53 20 58 25.4 58 32C58 38.6 53 44 46 44C42 44 36 40 32 32C28 24 22 20 18 20C11 20 6 25.4 6 32C6 38.6 11 44 18 44C22 44 28 40 32 32Z"/><circle class="dot" cx="58" cy="32" r="6"/></g>
+    </svg>
+  </header>
+
+  <main class="hero">
+    <p class="eyebrow">Coming soon</p>
+    <h1>Closing the loop on making <span class="acc">better decisions, faster.</span></h1>
+    <p class="lede">Build, measure, learn and decide. Every decision makes the next one better.</p>
+  </main>
+
+  <svg class="trail" aria-hidden="true" viewBox="0 12 146 40" xmlns="http://www.w3.org/2000/svg">
+    <path class="l1" d="M32 32C36 24 42 20 46 20C53 20 58 25.4 58 32C58 38.6 53 44 46 44C42 44 36 40 32 32C28 24 22 20 18 20C11 20 6 25.4 6 32C6 38.6 11 44 18 44C22 44 28 40 32 32Z"/>
+    <g transform="translate(26 0)"><path class="l2" d="M32 32C36 24 42 20 46 20C53 20 58 25.4 58 32C58 38.6 53 44 46 44C42 44 36 40 32 32C28 24 22 20 18 20C11 20 6 25.4 6 32C6 38.6 11 44 18 44C22 44 28 40 32 32Z"/></g>
+    <g transform="translate(52 0)"><path class="l3" d="M32 32C36 24 42 20 46 20C53 20 58 25.4 58 32C58 38.6 53 44 46 44C42 44 36 40 32 32C28 24 22 20 18 20C11 20 6 25.4 6 32C6 38.6 11 44 18 44C22 44 28 40 32 32Z"/></g>
+    <g transform="translate(78 0)"><path class="l4" d="M32 32C36 24 42 20 46 20C53 20 58 25.4 58 32C58 38.6 53 44 46 44C42 44 36 40 32 32C28 24 22 20 18 20C11 20 6 25.4 6 32C6 38.6 11 44 18 44C22 44 28 40 32 32Z"/></g>
+    <circle class="dot" cx="136" cy="32" r="6"/>
+  </svg>
+
+  <footer>
+    <p>&copy; 2026 Loopwyse</p>
+    <p>Beter beslissen. Sneller beslissen.</p>
+  </footer>
+</div>
+</body>
+</html>
